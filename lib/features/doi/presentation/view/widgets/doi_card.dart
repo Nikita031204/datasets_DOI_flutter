@@ -8,8 +8,6 @@ import '../../../domain/doi_record.dart';
 import '../../utils/doi_display.dart';
 import 'resource_type_chip.dart';
 
-/// Карточка записи в каталоге: иконка типа, заголовок, авторы,
-/// издатель и год, чипы типа и состояния.
 class DoiCard extends StatelessWidget {
   const DoiCard({super.key, required this.record, this.onTap});
 

@@ -11,7 +11,6 @@ import '../bloc/list/doi_list_cubit.dart';
 import '../bloc/list/doi_list_state.dart';
 import 'widgets/doi_card.dart';
 
-/// Экран каталога: поиск по названию + список записей на моках.
 class DoiListScreen extends StatefulWidget {
   const DoiListScreen({super.key});
 

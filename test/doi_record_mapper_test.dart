@@ -1,14 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:doi_catalog/features/doi/data/mock_dois.dart';
+import 'fixtures/mock_dois.dart';
+
 import 'package:doi_catalog/common/navigation/app_router.dart';
-import 'package:doi_catalog/features/doi/data/doi_record_mapper.dart';
+import 'package:doi_catalog/features/doi/data/dto/doi_dto.dart';
+import 'package:doi_catalog/features/doi/data/mappers/doi_mapper.dart';
 import 'package:doi_catalog/features/doi/presentation/utils/doi_display.dart';
 
 void main() {
-  group('DoiRecordMapper.fromJsonApi (JSON:API data/attributes)', () {
+  group('DoiDto.fromJson → toModel (JSON:API data/attributes)', () {
     test('разбирает обёртку data → attributes', () {
-      final records = DoiRecordMapper.listFromJsonApi(kDoiCatalogJsonApi);
+      final records = DoiListDto.fromJson(kDoiCatalogJsonApi).data
+          .map((dto) => dto.toModel())
+          .toList();
 
       expect(records, isNotEmpty);
       expect(records.length, kDoiCatalogJsonApi['data']!.length as int);
@@ -30,7 +34,9 @@ void main() {
     });
 
     test('publisher бывает и объектом, и строкой', () {
-      final records = DoiRecordMapper.listFromJsonApi(kDoiCatalogJsonApi);
+      final records = DoiListDto.fromJson(kDoiCatalogJsonApi).data
+          .map((dto) => dto.toModel())
+          .toList();
 
       final objectPublisher = records.firstWhere(
         (r) => r.doi == '10.17882/polar-observatory-42',
@@ -44,7 +50,9 @@ void main() {
     });
 
     test('запись без авторов и описания не падает', () {
-      final records = DoiRecordMapper.listFromJsonApi(kDoiCatalogJsonApi);
+      final records = DoiListDto.fromJson(kDoiCatalogJsonApi).data
+          .map((dto) => dto.toModel())
+          .toList();
 
       final buoy = records.firstWhere((r) => r.doi == '10.17882/polar-buoy-07');
       expect(buoy.creators, isEmpty);
@@ -53,7 +61,9 @@ void main() {
     });
 
     test('relatedIdentifier различает DOI и внешние ссылки', () {
-      final records = DoiRecordMapper.listFromJsonApi(kDoiCatalogJsonApi);
+      final records = DoiListDto.fromJson(kDoiCatalogJsonApi).data
+          .map((dto) => dto.toModel())
+          .toList();
 
       final sst = records.firstWhere(
         (r) => r.doi == '10.82152/sst-global-1980-2023',
