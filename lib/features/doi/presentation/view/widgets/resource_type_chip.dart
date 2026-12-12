@@ -6,7 +6,6 @@ import '../../../../../common/theme/image_sources.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../domain/doi_record.dart';
 
-/// Чип крупной категории ресурса: Dataset / JournalArticle / Software…
 class ResourceTypeChip extends StatelessWidget {
   const ResourceTypeChip({super.key, required this.record, this.icon = true});
 

@@ -7,7 +7,7 @@ import '../../l10n/app_localizations.dart';
 
 abstract final class AppRoutes {
   static const catalog = '/';
-  // DOI содержит слеш, поэтому параметр включает весь остаток пути.
+
   static const _doiPath = '/doi/:id(.+)';
 
   static String detail(String doi) =>

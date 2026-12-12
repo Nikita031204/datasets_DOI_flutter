@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Базовый скаффолд: единый фон и раскладка под AppBar для всех экранов.
 class AppScaffold extends StatelessWidget {
   const AppScaffold({
     super.key,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Карточка-секция на экране деталей: заголовок + произвольное содержимое.
 class SectionCard extends StatelessWidget {
   const SectionCard({
     super.key,

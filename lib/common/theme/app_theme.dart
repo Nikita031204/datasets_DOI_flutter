@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Светлая и тёмная темы Material 3 с общим сидом.
 abstract final class AppTheme {
   static ThemeData light() => _build(
         ColorScheme.fromSeed(

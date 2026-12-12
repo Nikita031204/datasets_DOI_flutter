@@ -1,21 +1,18 @@
 import '../domain/doi_record.dart';
 import '../domain/i_doi_repository.dart';
-import 'doi_record_mapper.dart';
-import 'mock_dois.dart';
+import 'data_sources/i_doi_data_source.dart';
+import 'mappers/doi_mapper.dart';
 
 class DoiRepository implements IDoiRepository {
-  final _catalog = List<DoiRecord>.unmodifiable(
-    DoiRecordMapper.listFromJsonApi(kDoiCatalogJsonApi),
+  const DoiRepository(this._dataSource);
+  final IDoiDataSource _dataSource;
+
+  @override
+  Future<List<DoiRecord>> getDois() async => List.unmodifiable(
+    (await _dataSource.getDois()).map((dto) => dto.toModel()),
   );
 
   @override
-  Future<List<DoiRecord>> getDois() async => _catalog;
-
-  @override
-  Future<DoiRecord?> getByDoi(String doi) async {
-    final identifier = doi.toLowerCase();
-    return _catalog
-        .where((record) => record.doi.toLowerCase() == identifier)
-        .firstOrNull;
-  }
+  Future<DoiRecord?> getByDoi(String doi) async =>
+      (await _dataSource.getByDoi(doi))?.toModel();
 }
