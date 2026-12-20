@@ -9,7 +9,7 @@ extension DoiDisplay on DoiRecord {
 }
 
 extension on DoiPerson {
-  /// Короткая форма для списка: `Фамилия И. О.`, если удалось распознать.
+
   String get shortName {
     final parts = name.split(RegExp(r',\s*'));
     if (parts.length == 2 && parts[1].isNotEmpty) {

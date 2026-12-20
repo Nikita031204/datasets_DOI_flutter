@@ -1,21 +1,9 @@
-/// Мок-каталог DOI в формате JSON:API — ровно как отдаёт
-/// `GET https://api.datacite.org/dois` (обёртка `data`, поля в `attributes`).
-///
-/// Репозиторий прогоняет эти map'ы через `DoiRecordMapper.listFromJsonApi`, так что
-/// моки проверяют маппер так же, как реальный ответ API. Часть записей
-/// нарочно неполная (без описания, без авторов, publisher объектом) —
-/// API так и отвечает на «молодые» записи.
-///
-/// Записи связаны через relatedIdentifiers: с карточки «Global Sea Surface
-/// Temperature» можно уйти к статье, от неё — к препринту и софту и т.д.
-/// Пара ссылок ведёт на DOI вне каталога — чтобы показать обработку
-/// «запись не найдена».
 library;
 
 const Map<String, dynamic> kDoiCatalogJsonApi = {
   'meta': {'total': 20, 'page': 1, 'pageSize': 25},
   'data': [
-    // 1. Крупный датасет — хаб, с которого расходится граф связей.
+
     {
       'id': '10.82152/sst-global-1980-2023',
       'type': 'dois',
@@ -116,8 +104,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 2. Сырая телеметрия буйковой сети; publisher объектом, чтобы
-    //    проверить этот вариант схемы.
     {
       'id': '10.17882/polar-observatory-42',
       'type': 'dois',
@@ -183,7 +169,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 3. Софт для сегментации морского льда.
     {
       'id': '10.5281/zenodo.seaicenet',
       'type': 'dois',
@@ -254,7 +239,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 4. Статья, к которой сходятся датасет и софт.
     {
       'id': '10.1234/ncomms.2024.1987',
       'type': 'dois',
@@ -304,7 +288,7 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
             'resourceTypeGeneral': 'Preprint',
           },
         ],
-        // Нарочно без sizes/descriptions крупного плана — только аннотация.
+
         'descriptions': [
           {
             'descriptionType': 'Abstract',
@@ -327,7 +311,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 5. Модель коры Гренландского шельфа.
     {
       'id': '10.5880/gfz.2024.003',
       'type': 'dois',
@@ -383,8 +366,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 6. Калибровочный мини-датасет: без авторов и описания —
-    //    проверка «молодой» записи.
     {
       'id': '10.17882/polar-buoy-07',
       'type': 'dois',
@@ -417,7 +398,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 7. Питоновские загрузчики климатических архивов.
     {
       'id': '10.5281/zenodo.xarray-sst',
       'type': 'dois',
@@ -478,7 +458,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 8. Обзорный препринт.
     {
       'id': '10.48550/arXiv.2401.04321',
       'type': 'dois',
@@ -535,7 +514,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 9. Статья ГРЛ о субполярной циркуляции.
     {
       'id': '10.1029/2023gl107894',
       'type': 'dois',
@@ -603,7 +581,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // 10. Зоопланктон Балтики — листовой узел без relatedIdentifiers.
     {
       'id': '10.23729/baltic-zooplankton',
       'type': 'dois',
@@ -655,7 +632,6 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
       },
     },
 
-    // Дополнительные синтетические записи для ЛР2.
     {
       'id': '10.9999/tundra-carbon-flux',
       'type': 'dois',
@@ -860,6 +836,4 @@ const Map<String, dynamic> kDoiCatalogJsonApi = {
   ],
 };
 
-/// DOI, которого нет в каталоге, — для демонстрации обработки перехода
-/// по внешней связи.
 const String kMissingDoi = '10.9999/does-not-exist';

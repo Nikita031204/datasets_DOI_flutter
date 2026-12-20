@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Мелкий чип-«бейдж» для меток: тип ресурса, состояние, год.
 class LabelChip extends StatelessWidget {
   const LabelChip({
     super.key,

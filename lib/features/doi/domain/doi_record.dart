@@ -1,4 +1,3 @@
-/// Запись каталога: датасет, статья, софт, препринт и т.д.
 class DoiRecord {
   const DoiRecord({
     required this.doi,
@@ -31,11 +30,9 @@ class DoiRecord {
     this.updated,
   });
 
-  /// Устойчивый идентификатор, напр. `10.5281/zenodo.1470228`.
   final String doi;
   final String? url;
 
-  /// Заголовки записи: основной + при наличии подзаголовок/переводные.
   final List<DoiTitle> titles;
   final String? publisher;
   final int? publicationYear;
@@ -46,7 +43,6 @@ class DoiRecord {
   final List<DoiDate> dates;
   final List<DoiRights> rightsList;
 
-  /// Связанные записи — по ним строится переход между карточками каталога.
   final List<RelatedIdentifier> relatedIdentifiers;
 
   final String? resourceTypeGeneral;
@@ -59,7 +55,6 @@ class DoiRecord {
   final List<String> formats;
   final DoiContainer? container;
 
-  /// Жизненный цикл метаданных: `draft` / `registered` / `findable`.
   final String? state;
   final bool? isActive;
   final int viewCount;
@@ -69,7 +64,6 @@ class DoiRecord {
   final DateTime? created;
   final DateTime? updated;
 
-  /// Главный заголовок (без `titleType`); запасной вариант — сам DOI.
   String get title {
     for (final t in titles) {
       if (t.titleType == null || t.titleType!.isEmpty) return t.title;
@@ -85,7 +79,6 @@ class DoiRecord {
   }
 }
 
-/// Заголовок записи. `titleType == null` — основной заголовок.
 class DoiTitle {
   const DoiTitle({required this.title, this.titleType, this.lang});
 
@@ -94,7 +87,6 @@ class DoiTitle {
   final String? lang;
 }
 
-/// Автор или контрибutor записи.
 class DoiPerson {
   const DoiPerson({required this.name, this.affiliation, this.contributorType});
 
@@ -103,7 +95,6 @@ class DoiPerson {
   final String? contributorType;
 }
 
-/// Абстракт или прочее описание записи.
 class DoiDescription {
   const DoiDescription({required this.description, this.descriptionType});
 
@@ -132,7 +123,6 @@ class DoiRights {
   final String? rightsUri;
 }
 
-/// Журнал/сборник, в котором вышла запись.
 class DoiContainer {
   const DoiContainer({this.title, this.type, this.volume, this.issue});
 
@@ -142,7 +132,6 @@ class DoiContainer {
   final String? issue;
 }
 
-/// Связанный идентификатор из `attributes.relatedIdentifiers`.
 class RelatedIdentifier {
   const RelatedIdentifier({
     required this.relatedIdentifier,
@@ -153,14 +142,11 @@ class RelatedIdentifier {
 
   final String relatedIdentifier;
 
-  /// `DOI`, `URL`, `arXiv`, `PMID`…
   final String? relatedIdentifierType;
 
-  /// `References`, `IsCitedBy`, `IsSupplementTo`…
   final String? relationType;
   final String? resourceTypeGeneral;
 
-  /// По DOI можно перейти внутри каталога, остальное — внешние ссылки.
   bool get isDoi =>
       relatedIdentifierType?.toUpperCase() == 'DOI' ||
       relatedIdentifier.toLowerCase().startsWith('10.');

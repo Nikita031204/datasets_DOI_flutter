@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/theme/app_colors.dart';
 import '../../../../common/widgets/app_scaffold.dart';
+import '../../../../common/widgets/load_error_view.dart';
 import '../../../../common/widgets/label_chip.dart';
 import '../../../../common/widgets/section_card.dart';
 import '../../../../common/navigation/app_router.dart';
@@ -18,8 +19,6 @@ import '../bloc/detail/doi_detail_state.dart';
 import '../utils/doi_display.dart';
 import 'widgets/resource_type_chip.dart';
 
-/// Экран деталей записи: метаданные, статистика и связанные записи
-/// (relatedIdentifiers) с переходом внутрь каталога.
 class DoiDetailScreen extends StatelessWidget {
   const DoiDetailScreen({super.key, required this.doi});
 
@@ -79,8 +78,8 @@ class _DoiDetailView extends StatelessWidget {
             onBack: goBack,
             canPop: canPop,
           ),
-          DoiDetailError() => _ErrorView(
-            message: l10n.detailLoadError,
+          DoiDetailError(:final error) => LoadErrorView(
+            error: error,
             onRetry: cubit.load,
           ),
           DoiDetailLoaded(:final record) => _LoadedView(record: record),
@@ -115,7 +114,6 @@ class _LoadedView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
       children: [
-        // --- Шапка: иконка, заголовок, чипы, базовые метаданные.
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -240,7 +238,6 @@ class _LoadedView extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        // --- Статистика DataCite.
         Row(
           children: [
             _StatTile(label: l10n.citations, value: record.citationCount),
@@ -251,7 +248,6 @@ class _LoadedView extends StatelessWidget {
           ],
         ),
 
-        // --- Аннотация.
         if (abstracts.isNotEmpty) ...[
           const SizedBox(height: 12),
           SectionCard(
@@ -266,7 +262,6 @@ class _LoadedView extends StatelessWidget {
           ),
         ],
 
-        // --- Авторы и контрибьюторы.
         if (record.creators.isNotEmpty || record.contributors.isNotEmpty) ...[
           const SizedBox(height: 12),
           SectionCard(
@@ -316,7 +311,6 @@ class _LoadedView extends StatelessWidget {
           ),
         ],
 
-        // --- Тематика.
         if (record.subjects.isNotEmpty) ...[
           const SizedBox(height: 12),
           SectionCard(
@@ -340,7 +334,6 @@ class _LoadedView extends StatelessWidget {
           ),
         ],
 
-        // --- Прочие описания (например, методы).
         if (otherDescriptions.isNotEmpty) ...[
           const SizedBox(height: 12),
           SectionCard(
@@ -368,7 +361,6 @@ class _LoadedView extends StatelessWidget {
           ),
         ],
 
-        // --- Лицензии.
         if (record.rightsList.isNotEmpty) ...[
           const SizedBox(height: 12),
           SectionCard(
@@ -396,7 +388,6 @@ class _LoadedView extends StatelessWidget {
           ),
         ],
 
-        // --- Даты жизненного цикла.
         if (record.dates.isNotEmpty || record.created != null) ...[
           const SizedBox(height: 12),
           SectionCard(
@@ -417,7 +408,6 @@ class _LoadedView extends StatelessWidget {
           ),
         ],
 
-        // --- Связанные записи: переход по relatedIdentifiers.
         const SizedBox(height: 12),
         RelatedIdentifiersSection(record: record),
       ],
@@ -425,11 +415,9 @@ class _LoadedView extends StatelessWidget {
   }
 }
 
-/// Таблица «ключ — значение» для метаданных.
 class _MetaTable extends StatelessWidget {
   const _MetaTable({required this.rows});
 
-  /// (подпись, значение, моноширинный шрифт)
   final List<(String, String?, bool)> rows;
 
   @override
@@ -472,7 +460,6 @@ class _MetaTable extends StatelessWidget {
   }
 }
 
-/// Плитка статистики: просмотры / цитирования / скачивания.
 class _StatTile extends StatelessWidget {
   const _StatTile({required this.label, required this.value});
 
@@ -510,7 +497,6 @@ class _StatTile extends StatelessWidget {
   }
 }
 
-/// Секция relatedIdentifiers: тап по DOI ведёт на карточку этой записи.
 class RelatedIdentifiersSection extends StatelessWidget {
   const RelatedIdentifiersSection({super.key, required this.record});
 
@@ -534,7 +520,6 @@ class RelatedIdentifiersSection extends StatelessWidget {
   }
 }
 
-/// Строка связанной записи: тип связи человекочитаемо + идентификатор.
 class RelatedIdentifierTile extends StatelessWidget {
   const RelatedIdentifierTile({super.key, required this.related});
 
@@ -619,35 +604,6 @@ class _LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(child: CircularProgressIndicator());
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.cloud_off_outlined, size: 48),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            FilledButton.tonal(
-              onPressed: onRetry,
-              child: Text(AppLocalizations.of(context).retry),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 

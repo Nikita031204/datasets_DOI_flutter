@@ -12,19 +12,14 @@
       }
     }
   },
-  "searchCount": "Найдено: {count} из {total}",
+  "searchCount": "Найдено: {count}",
   "@searchCount": {
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "total": {
-        "type": "int"
       }
     }
   },
-  "catalogLoadError": "Не удалось загрузить каталог",
-  "detailLoadError": "Не удалось загрузить запись",
   "retry": "Повторить",
   "noSearchResults": "По запросу «{query}» ничего не найдено",
   "@noSearchResults": {
@@ -148,5 +143,18 @@
   "relationIsRequiredBy": "Требуется для",
   "relationCompiles": "Компилирует",
   "relationIsCompiledBy": "Скомпилировано из",
-  "relationDefault": "Связана"
+  "relationDefault": "Связана",
+  "errorNoConnection": "Нет соединения с сервером. Проверьте подключение к интернету.",
+  "errorTimeout": "Сервер не ответил вовремя. Попробуйте ещё раз.",
+  "errorHttp": "Сервер вернул ошибку HTTP {statusCode}.",
+  "errorHttpUnknown": "Сервер вернул ошибку без кода ответа.",
+  "errorInvalidData": "Сервер вернул данные в неожиданном формате.",
+  "errorCancelled": "Загрузка отменена.",
+  "@errorHttp": {
+    "placeholders": {
+      "statusCode": {
+        "type": "int"
+      }
+    }
+  }
 }

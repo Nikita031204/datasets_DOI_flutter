@@ -12,19 +12,14 @@
       }
     }
   },
-  "searchCount": "Found: {count} of {total}",
+  "searchCount": "Found: {count}",
   "@searchCount": {
     "placeholders": {
       "count": {
         "type": "int"
-      },
-      "total": {
-        "type": "int"
       }
     }
   },
-  "catalogLoadError": "Could not load the catalog",
-  "detailLoadError": "Could not load the record",
   "retry": "Retry",
   "noSearchResults": "No results for “{query}”",
   "@noSearchResults": {
@@ -148,5 +143,18 @@
   "relationIsRequiredBy": "Is required by",
   "relationCompiles": "Compiles",
   "relationIsCompiledBy": "Is compiled by",
-  "relationDefault": "Is related to"
+  "relationDefault": "Is related to",
+  "errorNoConnection": "Cannot connect to the server. Check your internet connection.",
+  "errorTimeout": "The server did not respond in time. Please try again.",
+  "errorHttp": "The server returned HTTP error {statusCode}.",
+  "errorHttpUnknown": "The server returned an error without a status code.",
+  "errorInvalidData": "The server returned data in an unexpected format.",
+  "errorCancelled": "Loading was cancelled.",
+  "@errorHttp": {
+    "placeholders": {
+      "statusCode": {
+        "type": "int"
+      }
+    }
+  }
 }
