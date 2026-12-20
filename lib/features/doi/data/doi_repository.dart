@@ -8,9 +8,10 @@ class DoiRepository implements IDoiRepository {
   final IDoiDataSource _dataSource;
 
   @override
-  Future<List<DoiRecord>> getDois() async => List.unmodifiable(
-    (await _dataSource.getDois()).map((dto) => dto.toModel()),
-  );
+  Future<List<DoiRecord>> getDois({String query = ''}) async =>
+      List.unmodifiable(
+        (await _dataSource.getDois(query: query)).map((dto) => dto.toModel()),
+      );
 
   @override
   Future<DoiRecord?> getByDoi(String doi) async =>

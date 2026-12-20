@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:json_annotation/json_annotation.dart';
 
 import '../../../../../common/network/load_exception.dart';
 import '../api/doi_api.dart';
@@ -10,8 +11,8 @@ class NetworkDoiDataSource implements IDoiDataSource {
   final DoiApi _api;
 
   @override
-  Future<List<DoiDto>> getDois() =>
-      _load(() async => (await _api.getDois()).data);
+  Future<List<DoiDto>> getDois({String query = ''}) =>
+      _load(() async => (await _api.getDois(query: query)).data);
 
   @override
   Future<DoiDto?> getByDoi(String doi) async {
@@ -39,7 +40,7 @@ class NetworkDoiDataSource implements IDoiDataSource {
       };
     } on FormatException {
       throw const InvalidDataLoadException();
-    } on TypeError {
+    } on CheckedFromJsonException {
       throw const InvalidDataLoadException();
     }
   }

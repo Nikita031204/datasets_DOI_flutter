@@ -1,3 +1,4 @@
+import '../../../../../common/network/load_exception.dart';
 import '../../../domain/doi_record.dart';
 
 sealed class DoiListState {
@@ -11,11 +12,10 @@ final class DoiListLoading extends DoiListState {
 }
 
 final class DoiListLoaded extends DoiListState {
-  DoiListLoaded(super.query, List<DoiRecord> records, this.totalCount)
+  DoiListLoaded(super.query, List<DoiRecord> records)
     : records = List.unmodifiable(records);
 
   final List<DoiRecord> records;
-  final int totalCount;
 }
 
 final class DoiListNotFound extends DoiListState {
@@ -23,5 +23,7 @@ final class DoiListNotFound extends DoiListState {
 }
 
 final class DoiListError extends DoiListState {
-  const DoiListError(super.query);
+  const DoiListError(super.query, this.error);
+
+  final LoadException error;
 }

@@ -10,7 +10,16 @@ class _FixtureDataSource implements IDoiDataSource {
   final _records = DoiListDto.fromJson(kDoiCatalogJsonApi).data;
 
   @override
-  Future<List<DoiDto>> getDois() async => _records;
+  Future<List<DoiDto>> getDois({String query = ''}) async => _records
+      .where(
+        (record) =>
+            record.id.toLowerCase().contains(query.toLowerCase()) ||
+            record.attributes.titles.any(
+              (title) =>
+                  title.title.toLowerCase().contains(query.toLowerCase()),
+            ),
+      )
+      .toList();
 
   @override
   Future<DoiDto?> getByDoi(String doi) async =>

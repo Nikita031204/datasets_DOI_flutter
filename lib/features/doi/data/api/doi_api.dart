@@ -6,18 +6,27 @@ class DoiApi {
   const DoiApi(this._dio);
   final Dio _dio;
 
-  Future<DoiListDto> getDois() async {
-    final response = await _dio.get<Map<String, dynamic>>(
+  Future<DoiListDto> getDois({String query = ''}) async {
+    final response = await _dio.get<Object?>(
       '/dois',
-      queryParameters: {'page[size]': 25, 'sort': '-created'},
+      queryParameters: {
+        'page[size]': 25,
+        'sort': query.isEmpty ? '-created' : 'relevance',
+        if (query.isNotEmpty) 'query': query,
+      },
     );
-    return DoiListDto.fromJson(response.data!);
+    return DoiListDto.fromJson(_object(response.data));
   }
 
   Future<DoiDto> getDoi(String doi) async {
-    final response = await _dio.get<Map<String, dynamic>>(
+    final response = await _dio.get<Object?>(
       '/dois/${Uri.encodeComponent(doi)}',
     );
-    return DoiResponseDto.fromJson(response.data!).data;
+    return DoiResponseDto.fromJson(_object(response.data)).data;
+  }
+
+  Map<String, dynamic> _object(Object? data) {
+    if (data is! Map<String, dynamic>) throw const FormatException();
+    return data;
   }
 }

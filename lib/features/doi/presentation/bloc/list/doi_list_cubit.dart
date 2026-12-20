@@ -1,6 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/doi_record.dart';
+import '../../../../../common/network/load_exception.dart';
 import '../../../domain/i_doi_repository.dart';
 import 'doi_list_state.dart';
 
@@ -8,49 +10,42 @@ class DoiListCubit extends Cubit<DoiListState> {
   DoiListCubit(this._repository) : super(const DoiListLoading(''));
 
   final IDoiRepository _repository;
-  List<DoiRecord> _catalog = const [];
+  static const _searchDelay = Duration(milliseconds: 350);
+  Timer? _searchTimer;
   int _loadId = 0;
 
-  Future<void> load() async {
-    final loadId = ++_loadId;
-    emit(DoiListLoading(state.query));
-    try {
-      final records = await _repository.getDois();
-      if (isClosed || loadId != _loadId) return;
-      _catalog = records;
-      _showResults(state.query);
-    } on Exception {
-      if (isClosed || loadId != _loadId) return;
-      emit(DoiListError(state.query));
-    }
+  Future<void> load() {
+    _searchTimer?.cancel();
+    return _load(state.query, ++_loadId);
   }
 
   void search(String query) {
-    switch (state) {
-      case DoiListLoading():
-        emit(DoiListLoading(query));
-      case DoiListError():
-        emit(DoiListError(query));
-      case DoiListLoaded() || DoiListNotFound():
-        _showResults(query);
+    _searchTimer?.cancel();
+    final loadId = ++_loadId;
+    emit(DoiListLoading(query));
+    _searchTimer = Timer(_searchDelay, () => _load(query, loadId));
+  }
+
+  Future<void> _load(String query, int loadId) async {
+    emit(DoiListLoading(query));
+    try {
+      final records = await _repository.getDois(query: query.trim());
+      if (isClosed || loadId != _loadId) return;
+      emit(
+        records.isEmpty
+            ? DoiListNotFound(query)
+            : DoiListLoaded(query, records),
+      );
+    } on LoadException catch (error) {
+      if (isClosed || loadId != _loadId) return;
+      emit(DoiListError(query, error));
     }
   }
 
-  void _showResults(String query) {
-    final term = query.trim().toLowerCase();
-    final matches = term.isEmpty
-        ? _catalog
-        : _catalog
-              .where(
-                (record) =>
-                    record.title.toLowerCase().contains(term) ||
-                    record.doi.toLowerCase().contains(term),
-              )
-              .toList();
-    emit(
-      matches.isEmpty
-          ? DoiListNotFound(query)
-          : DoiListLoaded(query, matches, _catalog.length),
-    );
+  @override
+  Future<void> close() {
+    _searchTimer?.cancel();
+    ++_loadId;
+    return super.close();
   }
 }

@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'doi_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiListDto {
   const DoiListDto({this.data = const []});
 
@@ -12,7 +12,7 @@ class DoiListDto {
   final List<DoiDto> data;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiResponseDto {
   const DoiResponseDto({required this.data});
 
@@ -22,7 +22,7 @@ class DoiResponseDto {
   final DoiDto data;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiDto {
   const DoiDto({required this.id, required this.attributes});
 
@@ -32,7 +32,7 @@ class DoiDto {
   final DoiAttributesDto attributes;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiAttributesDto {
   const DoiAttributesDto({
     this.doi,
@@ -94,7 +94,7 @@ class DoiAttributesDto {
   final DateTime? updated;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiTitleDto {
   const DoiTitleDto({this.title = '', this.titleType, this.lang});
 
@@ -106,7 +106,7 @@ class DoiTitleDto {
   final String? lang;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiPersonDto {
   const DoiPersonDto({
     this.name,
@@ -126,7 +126,7 @@ class DoiPersonDto {
   final String? contributorType;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiDescriptionDto {
   const DoiDescriptionDto({this.description = '', this.descriptionType});
 
@@ -137,7 +137,7 @@ class DoiDescriptionDto {
   final String? descriptionType;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiSubjectDto {
   const DoiSubjectDto({this.subject = '', this.subjectScheme});
 
@@ -148,7 +148,7 @@ class DoiSubjectDto {
   final String? subjectScheme;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiDateDto {
   const DoiDateDto({this.date = '', this.dateType});
 
@@ -159,7 +159,7 @@ class DoiDateDto {
   final String? dateType;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiRightsDto {
   const DoiRightsDto({this.rights = '', this.rightsUri});
 
@@ -170,7 +170,7 @@ class DoiRightsDto {
   final String? rightsUri;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class RelatedIdentifierDto {
   const RelatedIdentifierDto({
     this.relatedIdentifier = '',
@@ -188,7 +188,7 @@ class RelatedIdentifierDto {
   final String? resourceTypeGeneral;
 }
 
-@JsonSerializable(createToJson: false)
+@JsonSerializable(checked: true, createToJson: false)
 class DoiContainerDto {
   const DoiContainerDto({this.title, this.type, this.volume, this.issue});
 

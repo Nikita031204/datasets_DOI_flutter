@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/theme/app_colors.dart';
 import '../../../../common/widgets/app_scaffold.dart';
+import '../../../../common/widgets/load_error_view.dart';
 import '../../../../common/widgets/label_chip.dart';
 import '../../../../common/widgets/section_card.dart';
 import '../../../../common/navigation/app_router.dart';
@@ -77,8 +78,8 @@ class _DoiDetailView extends StatelessWidget {
             onBack: goBack,
             canPop: canPop,
           ),
-          DoiDetailError() => _ErrorView(
-            message: l10n.detailLoadError,
+          DoiDetailError(:final error) => LoadErrorView(
+            error: error,
             onRetry: cubit.load,
           ),
           DoiDetailLoaded(:final record) => _LoadedView(record: record),
@@ -113,7 +114,6 @@ class _LoadedView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
       children: [
-
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -604,35 +604,6 @@ class _LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(child: CircularProgressIndicator());
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.cloud_off_outlined, size: 48),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            FilledButton.tonal(
-              onPressed: onRetry,
-              child: Text(AppLocalizations.of(context).retry),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 

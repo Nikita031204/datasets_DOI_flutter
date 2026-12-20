@@ -1,3 +1,4 @@
+import '../../../../../common/network/load_exception.dart';
 import '../../../domain/doi_record.dart';
 
 sealed class DoiDetailState {
@@ -19,5 +20,7 @@ final class DoiDetailNotFound extends DoiDetailState {
 }
 
 final class DoiDetailError extends DoiDetailState {
-  const DoiDetailError();
+  const DoiDetailError(this.error);
+
+  final LoadException error;
 }

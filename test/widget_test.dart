@@ -21,9 +21,10 @@ void main() {
     expect(find.text('Записей в каталоге: 20'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'zooplankton');
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
 
-    expect(find.text('Найдено: 1 из 20'), findsOneWidget);
+    expect(find.text('Найдено: 1'), findsOneWidget);
     expect(find.textContaining('Baltic Sea zooplankton'), findsOneWidget);
   });
 

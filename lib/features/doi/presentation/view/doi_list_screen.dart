@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/navigation/app_router.dart';
 import '../../../../common/widgets/app_scaffold.dart';
+import '../../../../common/widgets/load_error_view.dart';
 import '../../../../common/widgets/app_settings_actions.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/doi_record.dart';
@@ -91,20 +92,14 @@ class _DoiListScreenState extends State<DoiListScreen> {
             child: BlocBuilder<DoiListCubit, DoiListState>(
               builder: (context, state) => switch (state) {
                 DoiListLoading() => const _LoadingView(),
-                DoiListError() => _ErrorView(
-                  message: l10n.catalogLoadError,
+                DoiListError(:final error) => LoadErrorView(
+                  error: error,
                   onRetry: context.read<DoiListCubit>().load,
                 ),
-                DoiListLoaded(
-                  :final records,
-                  :final totalCount,
-                  :final query,
-                ) =>
-                  _ListView(
-                    records: records,
-                    totalCount: totalCount,
-                    query: query,
-                  ),
+                DoiListLoaded(:final records, :final query) => _ListView(
+                  records: records,
+                  query: query,
+                ),
                 DoiListNotFound(:final query) => _EmptyView(query: query),
               },
             ),
@@ -116,14 +111,9 @@ class _DoiListScreenState extends State<DoiListScreen> {
 }
 
 class _ListView extends StatelessWidget {
-  const _ListView({
-    required this.records,
-    required this.totalCount,
-    required this.query,
-  });
+  const _ListView({required this.records, required this.query});
 
   final List<DoiRecord> records;
-  final int totalCount;
   final String query;
 
   @override
@@ -140,9 +130,9 @@ class _ListView extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
-                query.isEmpty
-                    ? l10n.catalogCount(totalCount)
-                    : l10n.searchCount(records.length, totalCount),
+                query.trim().isEmpty
+                    ? l10n.catalogCount(records.length)
+                    : l10n.searchCount(records.length),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -175,35 +165,6 @@ class _LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(child: CircularProgressIndicator());
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.cloud_off_outlined, size: 48),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            FilledButton.tonal(
-              onPressed: onRetry,
-              child: Text(AppLocalizations.of(context).retry),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 
