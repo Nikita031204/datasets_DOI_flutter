@@ -10,6 +10,7 @@ class DoiListCubit extends Cubit<DoiListState> {
   final IDoiRepository _repository;
   List<DoiRecord> _catalog = const [];
   int _loadId = 0;
+  bool _fromCache = false;
 
   Future<void> load() async {
     final loadId = ++_loadId;
@@ -17,7 +18,8 @@ class DoiListCubit extends Cubit<DoiListState> {
     try {
       final records = await _repository.getDois();
       if (isClosed || loadId != _loadId) return;
-      _catalog = records;
+      _catalog = records.value;
+      _fromCache = records.fromCache;
       _showResults(state.query);
     } on Exception {
       if (isClosed || loadId != _loadId) return;
@@ -50,7 +52,12 @@ class DoiListCubit extends Cubit<DoiListState> {
     emit(
       matches.isEmpty
           ? DoiListNotFound(query)
-          : DoiListLoaded(query, matches, _catalog.length),
+          : DoiListLoaded(
+              query,
+              matches,
+              _catalog.length,
+              fromCache: _fromCache,
+            ),
     );
   }
 }

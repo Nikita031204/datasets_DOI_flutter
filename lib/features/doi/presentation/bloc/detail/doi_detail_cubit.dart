@@ -17,7 +17,9 @@ class DoiDetailCubit extends Cubit<DoiDetailState> {
       final record = await _repository.getByDoi(doi);
       if (isClosed || loadId != _loadId) return;
       emit(
-        record == null ? const DoiDetailNotFound() : DoiDetailLoaded(record),
+        record.value == null
+            ? const DoiDetailNotFound()
+            : DoiDetailLoaded(record.value!, fromCache: record.fromCache),
       );
     } on Exception {
       if (isClosed || loadId != _loadId) return;

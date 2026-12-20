@@ -1,7 +1,8 @@
+import 'loaded_data.dart';
 import 'doi_record.dart';
 
 abstract interface class IDoiRepository {
-  Future<List<DoiRecord>> getDois();
+  Future<LoadedData<List<DoiRecord>>> getDois();
 
-  Future<DoiRecord?> getByDoi(String doi);
+  Future<LoadedData<DoiRecord?>> getByDoi(String doi);
 }

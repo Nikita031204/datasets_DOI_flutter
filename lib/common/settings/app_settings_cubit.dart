@@ -1,3 +1,5 @@
+import 'settings_storage.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,10 +12,12 @@ class AppSettings {
 }
 
 class AppSettingsCubit extends Cubit<AppSettings> {
-  AppSettingsCubit()
+  AppSettingsCubit(this._storage)
     : super(
-        const AppSettings(themeMode: ThemeMode.system, locale: Locale('ru')),
+        AppSettings(themeMode: _storage.themeMode, locale: _storage.locale),
       );
+  final SettingsStorage _storage;
+  Future<void> _pending = Future.value();
 
   void toggleTheme(Brightness currentBrightness) {
     emit(
@@ -24,9 +28,15 @@ class AppSettingsCubit extends Cubit<AppSettings> {
         locale: state.locale,
       ),
     );
+    _pending = _pending
+        .then((_) => _storage.saveTheme(state.themeMode))
+        .catchError((Object _) {});
   }
 
   void setLocale(Locale locale) {
     emit(AppSettings(themeMode: state.themeMode, locale: locale));
+    _pending = _pending
+        .then((_) => _storage.saveLocale(locale))
+        .catchError((Object _) {});
   }
 }

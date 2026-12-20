@@ -11,11 +11,16 @@ final class DoiListLoading extends DoiListState {
 }
 
 final class DoiListLoaded extends DoiListState {
-  DoiListLoaded(super.query, List<DoiRecord> records, this.totalCount)
-    : records = List.unmodifiable(records);
+  DoiListLoaded(
+    super.query,
+    List<DoiRecord> records,
+    this.totalCount, {
+    this.fromCache = false,
+  }) : records = List.unmodifiable(records);
 
   final List<DoiRecord> records;
   final int totalCount;
+  final bool fromCache;
 }
 
 final class DoiListNotFound extends DoiListState {
