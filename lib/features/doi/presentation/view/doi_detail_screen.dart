@@ -14,6 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/i_doi_repository.dart';
 import '../../domain/doi_record.dart';
 import '../bloc/detail/doi_detail_cubit.dart';
+import '../bloc/favorites/favorites_cubit.dart';
 import '../bloc/detail/doi_detail_state.dart';
 import '../utils/doi_display.dart';
 import 'widgets/resource_type_chip.dart';
@@ -51,6 +52,22 @@ class _DoiDetailView extends StatelessWidget {
           title: Text(cubit.doi, style: Theme.of(context).textTheme.titleSmall),
           actions: [
             if (state case DoiDetailLoaded(:final record))
+              BlocBuilder<FavoritesCubit, FavoritesState>(
+                builder: (context, favorites) => IconButton(
+                  tooltip: favorites.contains(record.doi)
+                      ? l10n.removeFavorite
+                      : l10n.addFavorite,
+                  icon: Icon(
+                    favorites.contains(record.doi)
+                        ? Icons.star
+                        : Icons.star_border,
+                  ),
+                  onPressed: favorites.busy
+                      ? null
+                      : () => context.read<FavoritesCubit>().toggle(record),
+                ),
+              ),
+            if (state case DoiDetailLoaded(:final record))
               IconButton(
                 icon: const Icon(Icons.copy_outlined),
                 tooltip: l10n.copyDoi,
@@ -81,7 +98,16 @@ class _DoiDetailView extends StatelessWidget {
             message: l10n.detailLoadError,
             onRetry: cubit.load,
           ),
-          DoiDetailLoaded(:final record) => _LoadedView(record: record),
+          DoiDetailLoaded(:final record, :final fromCache) => Column(
+            children: [
+              if (fromCache)
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(l10n.savedData),
+                ),
+              Expanded(child: _LoadedView(record: record)),
+            ],
+          ),
         },
       ),
     );
@@ -113,7 +139,6 @@ class _LoadedView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
       children: [
-
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),

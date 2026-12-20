@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/doi/presentation/view/doi_detail_screen.dart';
-import '../../features/doi/presentation/view/doi_list_screen.dart';
+import '../layout/catalog_layout.dart';
+import '../../features/doi/presentation/view/favorites_screen.dart';
 import '../../l10n/app_localizations.dart';
 
 abstract final class AppRoutes {
@@ -29,11 +30,23 @@ abstract final class AppRoutes {
         );
       },
       routes: [
-        GoRoute(path: catalog, builder: (_, _) => const DoiListScreen()),
-        GoRoute(
-          path: _doiPath,
-          builder: (_, state) =>
-              DoiDetailScreen(doi: state.pathParameters['id']!),
+        ShellRoute(
+          builder: (context, state, child) =>
+              CatalogLayout(isCatalog: state.uri.path == catalog, child: child),
+          routes: [
+            GoRoute(path: catalog, builder: (_, _) => const SizedBox.shrink()),
+            GoRoute(
+              path: '/favorites',
+              builder: (_, _) => const FavoritesScreen(),
+            ),
+            GoRoute(
+              path: _doiPath,
+              builder: (_, state) => DoiDetailScreen(
+                key: ValueKey(state.pathParameters['id']),
+                doi: state.pathParameters['id']!,
+              ),
+            ),
+          ],
         ),
       ],
     );

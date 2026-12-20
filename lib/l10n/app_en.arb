@@ -148,5 +148,23 @@
   "relationIsRequiredBy": "Is required by",
   "relationCompiles": "Compiles",
   "relationIsCompiledBy": "Is compiled by",
-  "relationDefault": "Is related to"
+  "relationDefault": "Is related to",
+  "favorites": "Favorites",
+  "exportFavorites": "Export favorites",
+  "noFavorites": "No favorite records yet",
+  "savedData": "Showing saved data",
+  "selectRecord": "Select a record from the list",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "exportSaved": "File saved: {path}",
+  "exportDownloaded": "Favorites file downloaded",
+  "exportUnsupported": "Export is not supported on this platform",
+  "exportFailed": "Could not save data or export the file",
+  "@exportSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -148,5 +148,23 @@
   "relationIsRequiredBy": "Требуется для",
   "relationCompiles": "Компилирует",
   "relationIsCompiledBy": "Скомпилировано из",
-  "relationDefault": "Связана"
+  "relationDefault": "Связана",
+  "favorites": "Избранное",
+  "exportFavorites": "Экспортировать избранное",
+  "noFavorites": "В избранном пока нет записей",
+  "savedData": "Показаны сохранённые данные",
+  "selectRecord": "Выберите запись из списка",
+  "addFavorite": "Добавить в избранное",
+  "removeFavorite": "Убрать из избранного",
+  "exportSaved": "Файл сохранён: {path}",
+  "exportDownloaded": "Файл избранного скачан",
+  "exportUnsupported": "Экспорт на этой платформе не поддерживается",
+  "exportFailed": "Не удалось сохранить данные или экспортировать файл",
+  "@exportSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
 }
