@@ -1,0 +1,76 @@
+[
+  {
+    "id": "10.5281/zenodo.25441040",
+    "attributes": {
+      "doi": "10.5281/zenodo.25441040",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.25441040",
+      "titles": [
+        {
+          "title": "XAI_EarlyWarning_replication",
+          "titleType": null,
+          "lang": null
+        }
+      ],
+      "publisher": "Zenodo",
+      "publicationYear": 2026,
+      "creators": [
+        {
+          "name": "Gayane Harutyunyan",
+          "givenName": null,
+          "familyName": null,
+          "affiliation": [],
+          "contributorType": null
+        }
+      ],
+      "contributors": [],
+      "descriptions": [],
+      "subjects": [],
+      "dates": [
+        {
+          "date": "2026-12-20",
+          "dateType": "Issued"
+        }
+      ],
+      "rightsList": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode"
+        }
+      ],
+      "relatedIdentifiers": [
+        {
+          "relatedIdentifier": "10.5281/zenodo.23098586",
+          "relatedIdentifierType": "DOI",
+          "relationType": "IsVersionOf",
+          "resourceTypeGeneral": null
+        }
+      ],
+      "types": {
+        "ris": "COMP",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "SoftwareSourceCode",
+        "resourceTypeGeneral": "ComputationalNotebook",
+        "resourceType": ""
+      },
+      "language": null,
+      "version": null,
+      "sizes": [],
+      "formats": [],
+      "container": {
+        "title": null,
+        "type": null,
+        "volume": null,
+        "issue": null
+      },
+      "state": "findable",
+      "isActive": true,
+      "viewCount": 0,
+      "downloadCount": 0,
+      "citationCount": 0,
+      "referenceCount": 0,
+      "created": "2026-12-20T06:18:30.000Z",
+      "updated": "2026-12-20T06:18:30.000Z"
+    }
+  }
+]

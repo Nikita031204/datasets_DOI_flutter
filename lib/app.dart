@@ -1,3 +1,11 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'common/settings/settings_storage.dart';
+import 'features/doi/data/data_sources/local_doi_data_source.dart';
+import 'features/doi/data/favorites_repository.dart';
+import 'features/doi/domain/doi_record.dart';
+import 'features/doi/presentation/bloc/favorites/favorites_cubit.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,7 +23,15 @@ import 'features/doi/presentation/bloc/list/doi_list_cubit.dart';
 import 'l10n/app_localizations.dart';
 
 class DoiCatalogApp extends StatefulWidget {
-  const DoiCatalogApp({super.key, this.repository});
+  const DoiCatalogApp({
+    super.key,
+    this.repository,
+    required this.settings,
+    this.favorites = const [],
+  });
+
+  final SettingsStorage settings;
+  final List<DoiRecord> favorites;
 
   final IDoiRepository? repository;
 
@@ -25,6 +41,7 @@ class DoiCatalogApp extends StatefulWidget {
 
 class _DoiCatalogAppState extends State<DoiCatalogApp> {
   late final Dio _dio = DioClient.create();
+  final _local = LocalDoiDataSource(SharedPreferencesAsync());
   final _router = AppRoutes.createRouter();
   final _lightTheme = AppTheme.light();
   final _darkTheme = AppTheme.dark();
@@ -41,10 +58,14 @@ class _DoiCatalogAppState extends State<DoiCatalogApp> {
     return RepositoryProvider<IDoiRepository>(
       create: (_) =>
           widget.repository ??
-          DoiRepository(NetworkDoiDataSource(DoiApi(_dio))),
+          DoiRepository(NetworkDoiDataSource(DoiApi(_dio)), _local),
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (_) => AppSettingsCubit()),
+          BlocProvider(
+            create: (_) =>
+                FavoritesCubit(FavoritesRepository(_local), widget.favorites),
+          ),
+          BlocProvider(create: (_) => AppSettingsCubit(widget.settings)),
           BlocProvider(
             create: (context) =>
                 DoiListCubit(context.read<IDoiRepository>())..load(),

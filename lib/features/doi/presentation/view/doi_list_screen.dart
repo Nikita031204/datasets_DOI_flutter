@@ -42,6 +42,11 @@ class _DoiListScreenState extends State<DoiListScreen> {
       appBar: AppBar(
         title: Text(l10n.catalogTitle),
         actions: [
+          IconButton(
+            tooltip: l10n.favorites,
+            icon: const Icon(Icons.star_outline),
+            onPressed: () => context.push('/favorites'),
+          ),
           const ThemeAction(),
           const LanguageAction(),
           IconButton(
@@ -86,6 +91,15 @@ class _DoiListScreenState extends State<DoiListScreen> {
                 contentPadding: EdgeInsets.zero,
               ),
             ),
+          ),
+          BlocBuilder<DoiListCubit, DoiListState>(
+            builder: (context, state) =>
+                state is DoiListLoaded && state.fromCache
+                ? Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(l10n.savedData),
+                  )
+                : const SizedBox.shrink(),
           ),
           Expanded(
             child: BlocBuilder<DoiListCubit, DoiListState>(

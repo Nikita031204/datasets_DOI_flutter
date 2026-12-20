@@ -9,9 +9,10 @@ final class DoiDetailLoading extends DoiDetailState {
 }
 
 final class DoiDetailLoaded extends DoiDetailState {
-  const DoiDetailLoaded(this.record);
+  const DoiDetailLoaded(this.record, {this.fromCache = false});
 
   final DoiRecord record;
+  final bool fromCache;
 }
 
 final class DoiDetailNotFound extends DoiDetailState {
